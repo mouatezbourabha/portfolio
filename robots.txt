@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mouatezbourabha.netlify.app/sitemap.xml
