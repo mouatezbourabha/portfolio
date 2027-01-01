@@ -2,7 +2,7 @@
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 import path from 'node:path'
-const B = 'https://mouatezbourabha.netlify.app'
+const B = process.argv[2] ?? 'https://mouatezbourabha.netlify.app'
 const fichiers = fs.readdirSync('dist', { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => fs.statSync('dist/' + f).isFile()).map(f => '/' + f.replace(/index\.html$/, ''))
 const ko = (await Promise.all(fichiers.map(async f => { const r = await fetch(B + f); return r.ok ? null : r.status + ' ' + f }))).filter(Boolean); console.log(fichiers.length, 'adresses,', ko.length, 'en erreur', ko.join(' '))
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] })
