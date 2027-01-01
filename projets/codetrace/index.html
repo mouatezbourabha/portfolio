@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr" style="--fond:#12B8B0;--encre:#06232B;--sombre:#02201f;--apres:#FFD23F;--apres-encre:#1A1405">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CODETRACE, un projet de Mouatez Bourabha</title>
+<meta name="description" content="Voir ce que l’IA a vraiment fait dans ton code."><link rel="canonical" href="https://mouatezbourabha.netlify.app/projets/codetrace/"><meta name="robots" content="index, follow"><meta name="author" content="Mouatez Bourabha"><meta name="theme-color" content="#02201f">
+<meta property="og:type" content="article"><meta property="og:title" content="CODETRACE"><meta property="og:description" content="Voir ce que l’IA a vraiment fait dans ton code."><meta property="og:url" content="https://mouatezbourabha.netlify.app/projets/codetrace/"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://mouatezbourabha.netlify.app/partage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/src/fiche.css">
+</head>
+<body>
+<a class="aller" href="#fiche">Aller au texte</a>
+<header class="tete">
+  <picture><source media="(max-width: 760px)" srcset="/affiches/codetrace-mobile.webp"><img src="/affiches/codetrace.webp" alt="" fetchpriority="high"></picture>
+  <nav aria-label="Navigation"><a href="/#codetrace">Retour au portefeuille</a><a href="/#contact">Contact</a></nav>
+  <div><h1>CODETRACE</h1><p class="bref">Voir ce que l’IA a vraiment fait dans ton code.</p></div>
+</header>
+<main id="fiche">
+  <section class="point"><h2>Le problème</h2><div class="texte"><p>Un assistant de code modifie des dizaines de lignes en quelques minutes. À la fin, on voit le résultat, mais on ne sait plus quelle ligne vient de quelle action, ni ce qui a changé sans qu’on le remarque.</p></div></section>
+  <section class="point"><h2>Ce que j’ai fait</h2><div class="texte"><p>Un outil qui enregistre les sessions de Claude Code dans un projet, puis répond dans un tableau de bord local : quelles lignes ont changé, par quelle action, et avec quel effet technique.</p><p>Il est gratuit et open source. Il n’appelle aucune IA, ne demande pas de compte et n’envoie rien hors de l’ordinateur.</p><p>J’ai choisi la direction et vérifié ce qui sortait. L’IA m’a aidé à aller plus vite.</p></div></section>
+  <figure><img src="/captures-projets/codetrace.webp" width="1440" height="900" loading="lazy" alt="Le tableau de bord de CODETRACE : à gauche les fichiers modifiés, au centre le code avant et après, à droite l’action et son effet"><figcaption>À gauche, les fichiers et leur origine. Au centre, avant et après. À droite, l’action et son effet sur le code.</figcaption></figure>
+  <section class="point"><h2>La décision difficile</h2><div class="texte"><p>Comment dire « c’est l’IA qui a écrit cette ligne » sans mentir ? Trois niveaux, visibles au premier coup d’œil :</p><ul><li>Trait plein : confirmé. Le fichier contient exactement ce que l’action annonce.</li><li>Tirets : déduit. Le fichier a changé pendant une commande de l’IA.</li><li>Pointillés : inconnu. Aucune action n’a été vue, et l’outil n’accuse personne.</li></ul></div></section>
+  <section class="point"><h2>Le résultat</h2><div class="texte"><p>Une démonstration rejoue une vraie session sur une petite boutique en TypeScript, avec une erreur, un test qui échoue et deux changements que l’IA n’a pas faits.</p><p>Ses limites sont écrites : il n’a été essayé que sur Windows 11, et il ne peut pas dire si le code est correct.</p></div></section>
+  <div class="liens"><a class="bouton" href="https://github.com/mouatezbourabha/codetrace">Voir sur GitHub</a></div>
+</main>
+<a class="suite" href="/projets/bureau-sup/"><span>Projet suivant<strong>Bureau SUP</strong></span></a>
+</body>
+</html>

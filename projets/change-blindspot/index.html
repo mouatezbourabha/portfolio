@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr" style="--fond:#FF5A4E;--encre:#1A0A12;--sombre:#2a0612;--apres:#12B8B0;--apres-encre:#06232B">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Change Blindspot, un projet de Mouatez Bourabha</title>
+<meta name="description" content="Savoir ce qu’un changement va casser, avant de l’écrire."><link rel="canonical" href="https://mouatezbourabha.netlify.app/projets/change-blindspot/"><meta name="robots" content="index, follow"><meta name="author" content="Mouatez Bourabha"><meta name="theme-color" content="#2a0612">
+<meta property="og:type" content="article"><meta property="og:title" content="Change Blindspot"><meta property="og:description" content="Savoir ce qu’un changement va casser, avant de l’écrire."><meta property="og:url" content="https://mouatezbourabha.netlify.app/projets/change-blindspot/"><meta property="og:locale" content="fr_FR"><meta property="og:image" content="https://mouatezbourabha.netlify.app/partage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/src/fiche.css">
+</head>
+<body>
+<a class="aller" href="#fiche">Aller au texte</a>
+<header class="tete">
+  <picture><source media="(max-width: 760px)" srcset="/affiches/change-blindspot-mobile.webp"><img src="/affiches/change-blindspot.webp" alt="" fetchpriority="high"></picture>
+  <nav aria-label="Navigation"><a href="/#change-blindspot">Retour au portefeuille</a><a href="/#contact">Contact</a></nav>
+  <div><h1>Change Blindspot</h1><p class="bref">Savoir ce qu’un changement va casser, avant de l’écrire.</p></div>
+</header>
+<main id="fiche">
+  <section class="point"><h2>Le problème</h2><div class="texte"><p>On modifie une fonction, et quelque chose casse ailleurs, dans un fichier auquel on n’avait pas pensé. On le découvre après, quand les tests échouent ou quand quelqu’un s’en rend compte.</p><p>Je voulais poser la question avant : si je change ça, qu’est-ce qui ne marche plus ?</p></div></section>
+  <section class="point"><h2>Ce que j’ai fait</h2><div class="texte"><p>Un outil qui lit un projet Python, TypeScript ou JavaScript sur l’ordinateur. Il établit qui utilise quoi, simule le changement en mémoire, puis montre ce qui casse, ce qui est touché et quels tests relancer.</p><p>Il n’exécute jamais le code et ne modifie aucun fichier. Il s’utilise dans le terminal, dans un tableau de bord, ou depuis Claude Code.</p><p>J’ai choisi la direction et vérifié ce qui sortait. L’IA m’a aidé à aller plus vite.</p></div></section>
+  <figure><img src="/captures-projets/change-blindspot.webp" width="1440" height="900" loading="lazy" alt="Le simulateur de Change Blindspot : supprimer la fonction entry casse 15 endroits dans 3 fichiers, avec un risque de 55 sur 100"><figcaption>Une vraie simulation : supprimer une fonction d’un projet Python. En rouge, ce qui ne marcherait plus.</figcaption></figure>
+  <section class="point"><h2>La décision difficile</h2><div class="texte"><p>L’outil devait-il deviner quand il n’est pas sûr ? J’ai choisi que non.</p><p>L’analyse ne demande aucune IA : ce sont des vérificateurs de types, Pyright et le compilateur TypeScript, qui disent qui utilise quoi. Quand ils ne savent pas, l’appel est listé comme inconnu. On perd des réponses, mais on peut croire celles qui restent.</p></div></section>
+  <section class="point"><h2>Le résultat</h2><div class="texte"><p>Je l’ai comparé au compilateur TypeScript sur 36 vraies modifications : les 2 252 erreurs étaient toutes prévues, et aucune de trop.</p><p>Il a des limites. En Python sans annotations de types, il sait moins souvent sur quel objet une méthode est appelée. Et la première analyse d’un gros projet prend plusieurs dizaines de secondes.</p></div></section>
+  <div class="liens"><a class="bouton" href="https://github.com/mouatezbourabha/change-blindspot">Voir sur GitHub</a></div>
+</main>
+<a class="suite" href="/projets/codetrace/"><span>Projet suivant<strong>CODETRACE</strong></span></a>
+</body>
+</html>
